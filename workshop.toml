@@ -2,17 +2,52 @@
 name = "example-native"
 description = "Cross-platform C++/Python monorepo exercising cpp, cmake, conan, clang-format, clang-tidy, nanobind, scikit-build-core, lfs, and speculative queue."
 namespace = "example"
-authors = [{ name = "Willem Kokke", email = "willem@humain-studios.com" }]
+authors = [{ name = "Willem Kokke", email = "mail@willem.net" }]
 copyright-year = "2026"
-extensions = ["changelog", "clang-format", "clang-tidy", "cmake", "coverage", "docs", "lfs", "pytest", "nanobind", "queue", "ruff", "scikit-build-core", "workflow"]
+extensions = [
+    "changelog",
+    "clang-format",
+    "clang-tidy",
+    "cmake",
+    "coverage",
+    "docs",
+    "lfs",
+    "pytest",
+    "nanobind",
+    "queue",
+    "ruff",
+    "scikit-build-core",
+    "workflow",
+]
 
 [forge]
 kind = "github"
 
+[owners]
+users = ["willemkokke"]
+
+[dependencies]
+exclude-newer = "30d"
+exclude-newer-allow = ["livery-*"]
+
 [toolroom]
 index = "https://tools.livery.sh/"
 
+[queue]
+mode = "speculative"
+
+[[registries.python]]
+store = "releases"
+
 [ci]
-runners = ["ubuntu-latest"]
+runners = ["linux", "macos", "windows"]
+pull-request-runners = ["linux"]
 required-context = "gate"
 main-check = "if-unproved"
+
+[[ci.tasks]]
+trigger = "scheduled"
+task = "workflow.canary"
+args = ["--armed", "--release", "--keep-releases=5"]
+access = "write"
+once = true

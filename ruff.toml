@@ -3,7 +3,7 @@
 # own; an edit anywhere else is drift.
 line-length = 88
 target-version = "py311"
-src = []
+src = ["packages/cmakelib/src", "packages/cmakelib/tests", "packages/pymath-nb/src", "packages/pymath-nb/tests", "packages/pymath-skbuild/src", "packages/pymath-skbuild/tests", ]
 # The cache lives with the workshop's state, never in the root.
 cache-dir = ".workshop/.cache/ruff"
 
@@ -22,6 +22,10 @@ convention = "google"
 [lint.per-file-ignores]
 # The claims: each line is a category's patterns for a set of
 # extensions a member holds, with the rules a step withholds there.
+"packages/**/docs/examples/**/*.py" = ["B", "C4", "D", "E", "F401", "F811", "F841", "I", "RUF", "SIM", "UP"]
+"packages/**/tests/**" = ["D1"]
+"packages/**/tests/**/*_test.py" = ["D1"]
+"packages/**/tests/**/test_*.py" = ["D1"]
 "tests/**" = ["D1"]
 "tests/**/*_test.py" = ["D1"]
 "tests/**/test_*.py" = ["D1"]

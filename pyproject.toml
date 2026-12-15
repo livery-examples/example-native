@@ -11,7 +11,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-authors = [{ name = "Willem Kokke", email = "willem@humain-studios.com" }]
+authors = [{ name = "Willem Kokke", email = "mail@willem.net" }]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3",
@@ -20,6 +20,8 @@ classifiers = [
 [tool.uv]
 package = false
 default-groups = ["dev", "docs"]
+exclude-newer = "30d"
+exclude-newer-package = { "livery-extensions-changelog" = false, "livery-extensions-clang-format" = false, "livery-extensions-clang-tidy" = false, "livery-extensions-cmake" = false, "livery-extensions-conan" = false, "livery-extensions-coverage" = false, "livery-extensions-cpp" = false, "livery-extensions-docs" = false, "livery-extensions-lfs" = false, "livery-extensions-nanobind" = false, "livery-extensions-pytest" = false, "livery-extensions-python" = false, "livery-extensions-queue" = false, "livery-extensions-ruff" = false, "livery-extensions-scikit-build-core" = false, "livery-extensions-workflow" = false, "livery-footman" = false, "livery-forge" = false, "livery-git" = false, "livery-lodge" = false, "livery-strongroom" = false, "livery-toolroom" = false, "livery-toolroom-env" = false, "livery-toolroom-registry" = false, "livery-workshop" = false }
 
 [tool.uv.workspace]
 # The members, explicitly: each is a package with a contract of its
@@ -27,9 +29,12 @@ default-groups = ["dev", "docs"]
 # re-derive the same list while letting a stray directory join
 # unnoticed. A non-python member (a cpp-conan package) is no uv project
 # and never appears.
-members = []
+members = ["packages/cmakelib", "packages/pymath-nb", "packages/pymath-skbuild"]
 
 [tool.uv.sources]
+example-cmakelib = { workspace = true }
+example-pymath-nb = { workspace = true }
+example-pymath-skbuild = { workspace = true }
 
 [dependency-groups]
 # What the site's build imports from the venv: each line is a listed
@@ -47,6 +52,9 @@ dev = [
     "livery-toolroom>=0.6.2",
     # The workspace members, so root tests import them; an entry may
     # carry extras the dev loop needs.
+    "example-cmakelib",
+    "example-pymath-nb",
+    "example-pymath-skbuild",
     # Every contract extension that is not already a member above, so a
     # rendered tasks.py can always import its plugins.
     "livery-workshop",

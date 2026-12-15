@@ -1,0 +1,22 @@
+{
+  "$once": [
+    "CHANGELOG.md",
+    "CMakeLists.txt",
+    "CMakePresets.json",
+    "LICENSE",
+    "README.md",
+    "conanfile.py",
+    "docs/index.md",
+    "docs/nav.toml",
+    "pyproject.toml",
+    "src/example/pymath/nb/__init__.py",
+    "src/example/pymath/nb/_native.cpp",
+    "src/example/pymath/nb/_native.pyi",
+    "src/example/pymath/nb/py.typed",
+    "tests/test_nb_package.py"
+  ],
+  ".clang-format": "5a51ebc16d51b42578c1aa51443f4f2985f09c8bfacb0859ba77a3a0d6482bd1",
+  ".clang-tidy": "b9e6460c4550a53b251c35ce69f117a36145e92e35978a7aefc91982eb6138c1",
+  ".gitignore": "df3b411e9d57e6c8621e1f43dc361aaeb46bac9a1b4f528aafbf365a97e9b3ac",
+  "cliff.toml": "4e56c498dbc9f1d1a66e689a5f6249b713d0e0576c8fef2f1a35e80f069587df"
+}

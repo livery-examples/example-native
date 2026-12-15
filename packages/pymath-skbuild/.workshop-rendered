@@ -1,0 +1,20 @@
+{
+  "$once": [
+    "CHANGELOG.md",
+    "CMakeLists.txt",
+    "LICENSE",
+    "README.md",
+    "docs/index.md",
+    "docs/nav.toml",
+    "pyproject.toml",
+    "src/example/pymath/skbuild/__init__.py",
+    "src/example/pymath/skbuild/_native.cpp",
+    "src/example/pymath/skbuild/_native.pyi",
+    "src/example/pymath/skbuild/py.typed",
+    "tests/test_skbuild_package.py"
+  ],
+  ".clang-format": "5a51ebc16d51b42578c1aa51443f4f2985f09c8bfacb0859ba77a3a0d6482bd1",
+  ".clang-tidy": "b9e6460c4550a53b251c35ce69f117a36145e92e35978a7aefc91982eb6138c1",
+  ".gitignore": "1c4c4b217c22c1f38f399dd6411178ff2d9e59e9c4e55da95b7c83659469725e",
+  "cliff.toml": "96ab1f2b18e2f62b6f430f76ee08c4632f2e5283d88f59ac3b039230fe69351e"
+}

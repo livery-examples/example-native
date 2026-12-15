@@ -1,0 +1,21 @@
+{
+  "$answers": {
+    "package_type": "library"
+  },
+  "$once": [
+    "CHANGELOG.md",
+    "CMakeLists.txt",
+    "CMakePresets.json",
+    "LICENSE",
+    "README.md",
+    "docs/index.md",
+    "docs/nav.toml",
+    "src/geomlib.cpp",
+    "src/geomlib.hpp",
+    "tests/test_geomlib.cpp"
+  ],
+  ".clang-format": "5a51ebc16d51b42578c1aa51443f4f2985f09c8bfacb0859ba77a3a0d6482bd1",
+  ".clang-tidy": "b9e6460c4550a53b251c35ce69f117a36145e92e35978a7aefc91982eb6138c1",
+  ".gitignore": "df3b411e9d57e6c8621e1f43dc361aaeb46bac9a1b4f528aafbf365a97e9b3ac",
+  "cliff.toml": "693276e77a3e49f927a71c6549eae46a23a8bd4dc0b105bca359ed08cad120fd"
+}

@@ -1,0 +1,34 @@
+# Seeded from the scikit-build-module template at
+# birth; this file is the workspace's own. Edit it directly:
+# nothing rewrites it.
+[build-system]
+requires = ["scikit-build-core>=0.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "example-pymath-skbuild"
+version = "0.0.0"
+description = "example-pymath-skbuild: a package of the example-native workspace."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Willem Kokke", email = "willem@humain-studios.com" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com//example-native"
+
+[tool.uv]
+cache-keys = [{ git = { commit = true } }]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+cmake.define.CMAKE_EXPORT_COMPILE_COMMANDS = "ON"
+wheel.packages = ["src/example"]

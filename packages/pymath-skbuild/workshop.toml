@@ -1,0 +1,18 @@
+# Seeded from the scikit-build-module preset at birth; this file is the
+# workspace's own. Edit it directly: nothing rewrites it.
+extensions = ["scikit-build-core"]
+name = "example-pymath-skbuild"
+description = "Native Python extension built with scikit-build-core and CMake."
+
+[scikit-build-core]
+wheel-platforms = ["linux", "macos", "windows"]
+wheel-builder = "host"
+allow-pure-fallback = true
+
+[[ci.test-routes]]
+paths = ["tests/macos/**"]
+runners = ["macos"]
+
+[[ci.test-routes]]
+paths = ["tests/linux/**"]
+runners = ["linux"]
