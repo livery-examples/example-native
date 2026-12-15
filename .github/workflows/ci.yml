@@ -108,8 +108,12 @@ jobs:
         with:
           path: .workshop/.cache/zensical
           key: docs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('uv.lock') }}-${{ github.sha }}
-          restore-keys: docs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('uv.lock') }}-
+          restore-keys: |
+            docs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('uv.lock') }}-
+            docs-${{ runner.os }}-${{ runner.arch }}-
       - name: Enter the workspace
+        env:
+          WORKSHOP_SKIP_NATIVE_SYNC: "1"
         run: bash setup.sh github
       - name: Docs
         run: fm ci.run --trigger=pull-request --job=docs
@@ -164,6 +168,8 @@ jobs:
           key: tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
           restore-keys: tools-${{ runner.os }}-${{ runner.arch }}-
       - name: Enter the workspace
+        env:
+          WORKSHOP_SKIP_NATIVE_SYNC: "1"
         run: bash setup.sh github
       - name: Verdict
         env:
@@ -189,4 +195,4 @@ jobs:
       - name: Govern
         env:
           FORGE_ADMIN_TOKEN: ${{ secrets.FORGE_ADMIN_TOKEN }}
-        run: uv run --isolated --no-project --with livery-workshop==0.16.1 -- python -I -m livery.workshop._govern_entry --if-changed
+        run: uv run --isolated --no-project --with livery-workshop==0.17.0 -- python -I -m livery.workshop._govern_entry --if-changed

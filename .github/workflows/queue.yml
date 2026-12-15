@@ -40,4 +40,4 @@ jobs:
           FORGE_TOKEN: ${{ secrets.FORGE_TOKEN || secrets.GITHUB_TOKEN }}
           GIT_COMMITTER_NAME: fm
           GIT_COMMITTER_EMAIL: fm@fm.invalid
-        run: uv run --isolated --no-project --with livery-extensions-queue==0.1.0 -- python -I -m livery.extensions.queue._entry
+        run: uv run --isolated --no-project --with livery-extensions-queue==0.2.0 -- python -I -m livery.extensions.queue._entry

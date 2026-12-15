@@ -3,7 +3,8 @@
 # own; an edit anywhere else is drift.
 line-length = 88
 target-version = "py311"
-src = ["packages/cmakelib/src", "packages/cmakelib/tests", "packages/pymath-nb/src", "packages/pymath-nb/tests", "packages/pymath-skbuild/src", "packages/pymath-skbuild/tests", ]
+src = ["packages/**/src", "packages/**/tests"]
+extend-exclude = ["packages/geomlib"]
 # The cache lives with the workshop's state, never in the root.
 cache-dir = ".workshop/.cache/ruff"
 
