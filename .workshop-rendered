@@ -1,0 +1,19 @@
+{
+  "$once": [
+    "LICENSE",
+    "README.md",
+    "docs/index.md"
+  ],
+  ".coveragerc": "37afe99478750c91f2319defdaf06468a4b9fe3200cb57b9a502f733d0276521",
+  ".gitattributes": "62aac81af75e87a5b4010c992a841f824fda7895885629d65952687a22555f10",
+  ".gitignore": "b9fc45061eea2481e52669af76e3b959a313d4cc34a228d17b9e10199a9ccea2",
+  ".taplo.toml": "129efa1700c20cfc49056b3324b0252eae7459c166f0eea089a7d2894787ea59",
+  ".vscode/extensions.json": "d8d442fe8552ef6e598668e0d012e8e75063b0a95dbeb117045782df30b6bd67",
+  ".vscode/settings.json": "712794780a3fe8394f62edc4ca58233423079b734302dfafede448e18eb184c3",
+  "conanws.yml": "5a8ef1d1ef94f394aec4b6ee476987766086a26ba4829187ee8795c5a29e2338",
+  "overrides/main.html": "576f62a9be7041b3d22b47fae3c5637bd75084401efe53c9202ae53e43097c7a",
+  "pyproject.toml": "4eefc21279f5a7efc9edae3fb80564633d13b2af4d83d85de29d43c4771b2180",
+  "pytest.toml": "6c0edb1e829ff108744771a1327a38a96f7b8b68921c271e8e47868d1d1e2411",
+  "ruff.toml": "2e2137156a44252cad7f8a48af375c87d1609a72881e70a2c2eb525d5a85b4f4",
+  "tasks.py": "7e8d6b67ae153fbb7f4cd6d10f3a8dc41fd50573fcd9e7a64ee3cf6d8129df1d"
+}

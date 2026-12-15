@@ -1,0 +1,18 @@
+[workspace]
+name = "example-native"
+description = "Cross-platform C++/Python monorepo exercising cpp, cmake, conan, clang-format, clang-tidy, nanobind, scikit-build-core, lfs, and speculative queue."
+namespace = "example"
+authors = [{ name = "Willem Kokke", email = "willem@humain-studios.com" }]
+copyright-year = "2026"
+extensions = ["changelog", "clang-format", "clang-tidy", "cmake", "coverage", "docs", "lfs", "pytest", "nanobind", "queue", "ruff", "scikit-build-core", "workflow"]
+
+[forge]
+kind = "github"
+
+[toolroom]
+index = "https://tools.livery.sh/"
+
+[ci]
+runners = ["ubuntu-latest"]
+required-context = "gate"
+main-check = "if-unproved"
