@@ -678,7 +678,7 @@ wheels = [
 
 [[package]]
 name = "livery-workshop"
-version = "0.19.1"
+version = "0.19.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "livery-footman" },
@@ -689,9 +689,9 @@ dependencies = [
     { name = "livery-toolroom-env" },
     { name = "minijinja" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f6/38/8cba799d20503c844d9ae5355619f74c11eb6c25bc437ed5eda0cf90782f/livery_workshop-0.19.1.tar.gz", hash = "sha256:acf47ddc9ba4d072e91d7a4857ff06fbdf7a7655c8938f8a65f9969fb20b7ddf", size = 882931, upload-time = "2026-12-16T13:19:34.438Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ef/ae/2d3859db938a668862af4be0bb9b4e1df598fd7e48035e5449618075b992/livery_workshop-0.19.2.tar.gz", hash = "sha256:b5aceeda151312cb2e20d504201e67067ce182597ed1cbfe1dfaad4ee670968b", size = 882988, upload-time = "2026-12-16T18:12:00.669Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9d/c8/1bcd4c1a2a5b14dd2d62fd88d9afbbd634f24946801d4cab42230e405a1f/livery_workshop-0.19.1-py3-none-any.whl", hash = "sha256:f2527b6921b8a529cb09ec81500c0ef1ea6ffe0ac5a97793784fe0a7162c4882", size = 947545, upload-time = "2026-12-16T13:19:33.18Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/c6/305b77901112096c56f42c880d1f2dbf2d5a70a3d5ea26e8837da1ede91f/livery_workshop-0.19.2-py3-none-any.whl", hash = "sha256:c1990640387772f6d9606f117b58986b2ec609210099fbcd4464a58ff7099a1e", size = 947608, upload-time = "2026-12-16T18:11:58.616Z" },
 ]
 
 [[package]]
