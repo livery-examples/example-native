@@ -18,5 +18,5 @@
   ".clang-format": "5a51ebc16d51b42578c1aa51443f4f2985f09c8bfacb0859ba77a3a0d6482bd1",
   ".clang-tidy": "b9e6460c4550a53b251c35ce69f117a36145e92e35978a7aefc91982eb6138c1",
   ".gitignore": "c40c3b4e80f4a382388bbdf00cb6c362fc48f50ef8faf285f809e8aea965d5aa",
-  "cliff.toml": "f2264e6f795cd26a65d6148f1b73ebb41a3d89dfc22ef850b62e2a021b1e3f04"
+  "cliff.toml": "a3b5eab5acd882fbccc2469075064d093516bde40c07ee5ce12dbcf80b5a56b3"
 }
