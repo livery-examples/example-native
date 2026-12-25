@@ -23,6 +23,7 @@ default-groups = ["dev", "docs"]
 exclude-newer = "30d"
 
 [tool.uv.exclude-newer-package]
+"livery-ci" = false
 "livery-extensions-changelog" = false
 "livery-extensions-clang-format" = false
 "livery-extensions-clang-tidy" = false
@@ -113,6 +114,7 @@ dev = [
     "pytest-cov>=5",
     "coverage>=7.13",
     "nanobind>=2.7",
+    "mypy>=1.14",
 ]
 
 [tool.footman]

@@ -14,6 +14,7 @@ class MathlibConan(ConanFile):
 
     name = "example-mathlib"
     version = "0.0.0"
+    description = "example-mathlib: a package of the example-native workspace."
     package_type = "library"
     settings = "os", "compiler", "build_type", "arch"
     # fPIC is on by default: a static library that a python extension

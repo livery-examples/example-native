@@ -1,9 +1,5 @@
 # Seeded from the python-cmake-library preset at birth; this file is the
 # workspace's own. Edit it directly: nothing rewrites it.
-extensions = ["cmake", "scikit-build-core"]
-name = "example-cmakelib"
-description = "example-cmakelib: a package of the example-native workspace."
-
 [scikit-build-core]
 # C++ CMake library bundled as a pure-Python wheel (include/ + cmake/);
 # no platform wheel matrix is required.

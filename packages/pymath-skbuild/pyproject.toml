@@ -8,7 +8,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "example-pymath-skbuild"
 version = "0.0.0"
-description = "example-pymath-skbuild: a package of the example-native workspace."
+description = "Native Python extension built with scikit-build-core and CMake."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

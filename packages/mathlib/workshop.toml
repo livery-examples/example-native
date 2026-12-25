@@ -1,5 +1,0 @@
-# Seeded from the cpp-package preset at birth; this file is the
-# workspace's own. Edit it directly: nothing rewrites it.
-extensions = ["cmake", "conan"]
-name = "example-mathlib"
-description = "example-mathlib: a package of the example-native workspace."

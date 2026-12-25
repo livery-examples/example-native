@@ -1,4 +1,5 @@
 build/
+CMakeUserPresets.json
 dist/
 _skbuild/
 *.so
