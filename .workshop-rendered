@@ -7,7 +7,7 @@
   "$workshop-config": {
     "forge": "https://github.com",
     "owner": "livery-examples",
-    "sha": "617138b7357025d9308e70b22f5a6f2f9ccb86d5"
+    "sha": "5fc7762a933532ca95249304d145e745ca618ebd"
   },
   ".coveragerc": "37afe99478750c91f2319defdaf06468a4b9fe3200cb57b9a502f733d0276521",
   ".gitattributes": "62aac81af75e87a5b4010c992a841f824fda7895885629d65952687a22555f10",
@@ -17,8 +17,8 @@
   ".vscode/settings.json": "712794780a3fe8394f62edc4ca58233423079b734302dfafede448e18eb184c3",
   "conanws.yml": "e0fa03c1c91250c8dcdfeec9513fe859f7636fddc6e9fca3aa9e13085d1d41a6",
   "overrides/main.html": "576f62a9be7041b3d22b47fae3c5637bd75084401efe53c9202ae53e43097c7a",
-  "pyproject.toml": "66ef3140e6aa45f317a9cad1ecbd8debd606689730a40aa56d69eaa6261d6beb",
-  "pytest.toml": "e4b6e2cb9030ed39b4ab7fb486f5b44e57d133b10a25d0c86c8af0592b9e0bab",
+  "pyproject.toml": "c240c02829a142209ade777a51b5d6c8cd860fe59a53281b08421b16a2657835",
+  "pytest.toml": "0427c0469ce00ea442c9c155b73a1596b6c739d8709590edb3643fbd963b9bea",
   "ruff.toml": "8459fd0b47c056a5ad22bdedbdef37de2406f16084a7e5e08aa0f0449dde1868",
   "tasks.py": "7e8d6b67ae153fbb7f4cd6d10f3a8dc41fd50573fcd9e7a64ee3cf6d8129df1d"
 }

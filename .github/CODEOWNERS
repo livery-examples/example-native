@@ -16,4 +16,3 @@
 /.repo.env @willemkokke
 /.workshop-governance.toml @willemkokke
 /.workshop-pins/ @willemkokke
-/packages/pymath-skbuild/workshop.toml @willemkokke
