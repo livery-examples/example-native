@@ -1,0 +1,1 @@
+{"branch": "feat-contractless-packages-and-unified-runners", "degraded": ["macos"], "kind": "direct", "legs": ["test-linux-3.14", "test-windows-3.14"], "run": "51782046383", "schema": 1, "sha": "b055403bb3a842039c09f6f912ff0393cba148bd", "tree": "ad3b29a5430a941d74f9b2ae439e025c05cd9316", "when": "2026-12-25T12:21:58.216005+00:00"}
