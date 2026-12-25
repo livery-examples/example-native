@@ -105,7 +105,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-3b44d79805f2fec8
+          key: uv-${{ runner.os }}-${{ runner.arch }}-b1f4463bfae5ec78
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -236,7 +236,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-3b44d79805f2fec8
+          key: uv-${{ runner.os }}-${{ runner.arch }}-b1f4463bfae5ec78
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -371,7 +371,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-3b44d79805f2fec8
+          key: uv-${{ runner.os }}-${{ runner.arch }}-b1f4463bfae5ec78
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -517,7 +517,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-3b44d79805f2fec8
+          key: uv-${{ runner.os }}-${{ runner.arch }}-b1f4463bfae5ec78
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Publish the wave"
         id: publish
@@ -626,7 +626,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-3b44d79805f2fec8
+          key: uv-${{ runner.os }}-${{ runner.arch }}-b1f4463bfae5ec78
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Push deferred receipt tags"
         shell: bash

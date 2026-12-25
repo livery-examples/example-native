@@ -231,9 +231,9 @@ livery-forge==0.16.1 \
 livery-git==0.7.2 \
     --hash=sha256:050433a26edc4176fb8467a7f35f80137a041c0c3a25aabf5fb540f910795350 \
     --hash=sha256:13d53e3f8d8c4dca157f31007ca723b0e05d1d01f255ccef058ce02a104ab07b
-livery-strongroom==0.6.2 \
-    --hash=sha256:5c03d23e34ab34587865dccf0acb384e47449694d01e1e0eb0ede9c4b6e6b017 \
-    --hash=sha256:9360dcbd85a8e8805c6df0ec96774e39434a8f149dab031f850d569a4e54d97b
+livery-strongroom==0.6.3 \
+    --hash=sha256:3fad43a65962ef2065bf4ba0351f4bfee64d6ebb345df602317631f10ef835c7 \
+    --hash=sha256:4770f31bf4574a8e091a2b9145a675bea94a426b99fdf0e8dad5d90ff6c09403
 livery-toolroom==0.16.1 \
     --hash=sha256:31f82ac3c786642487cf25dd8eb3ee50db2a583904f5d520702941eb0c34ca58 \
     --hash=sha256:d90acaab764480ac531796112180373ff9c615b562f946b3dead92bbf708ffb8
