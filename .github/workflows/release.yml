@@ -106,7 +106,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-deac7f65812dd616
+          key: uv-${{ runner.os }}-${{ runner.arch }}-c41a5abfd92fcfeb
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -239,7 +239,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-deac7f65812dd616
+          key: uv-${{ runner.os }}-${{ runner.arch }}-c41a5abfd92fcfeb
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -377,7 +377,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-deac7f65812dd616
+          key: uv-${{ runner.os }}-${{ runner.arch }}-c41a5abfd92fcfeb
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -525,7 +525,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-deac7f65812dd616
+          key: uv-${{ runner.os }}-${{ runner.arch }}-c41a5abfd92fcfeb
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Publish the wave"
         id: publish
@@ -536,9 +536,9 @@ jobs:
           WORKSHOP_DRIVER: ${{ inputs.workshop }}
         run: |
           if [ -n "$WORKSHOP_DRIVER" ]; then
-            case "${WORKSHOP_DRIVER}" in ""|[!0-9]*|*[!0-9a-z.+-]*) echo "refused invalid workshop version" >&2; exit 1 ;; esac && uv run --no-config --isolated --no-project --default-index https://pypi.org/simple --with "livery-workshop==${WORKSHOP_DRIVER}" -- python -I -m livery.workshop._publish_entry
+            case "${WORKSHOP_DRIVER}" in ""|[!0-9]*|*[!0-9a-z.+-]*) echo "refused invalid workshop version" >&2; exit 1 ;; esac && uv run --no-config --isolated --no-project --default-index https://pypi.org/simple --with "livery-workshop==${WORKSHOP_DRIVER}" --with livery-extensions-conan -- python -I -m livery.workshop._publish_entry
           else
-            _t1="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/livery-t1-$$" && uv venv --no-config "$_t1" && uv pip install --no-config --default-index https://pypi.org/simple --require-hashes --no-deps --python "$_t1" -r .workshop-pins/livery-workshop.txt && uv run --no-config --no-project --python "$_t1" -- python -I -m livery.workshop._publish_entry
+            _t1="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/livery-t1-$$" && uv venv --no-config "$_t1" && uv pip install --no-config --default-index https://pypi.org/simple --require-hashes --no-deps --python "$_t1" -r .workshop-pins/livery-workshop+livery-extensions-conan.txt && uv run --no-config --no-project --python "$_t1" -- python -I -m livery.workshop._publish_entry
           fi
   # Fallback receipt tag push: runs only when publish hit GitHub's
   # workflow-file restriction on GITHUB_TOKEN.
@@ -635,7 +635,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-deac7f65812dd616
+          key: uv-${{ runner.os }}-${{ runner.arch }}-c41a5abfd92fcfeb
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Push deferred receipt tags"
         shell: bash
@@ -645,7 +645,7 @@ jobs:
           WORKSHOP_DRIVER: ${{ inputs.workshop }}
         run: |
           if [ -n "$WORKSHOP_DRIVER" ]; then
-            case "${WORKSHOP_DRIVER}" in ""|[!0-9]*|*[!0-9a-z.+-]*) echo "refused invalid workshop version" >&2; exit 1 ;; esac && uv run --no-config --isolated --no-project --default-index https://pypi.org/simple --with "livery-workshop==${WORKSHOP_DRIVER}" -- python -I -m livery.workshop._publish_entry --receipts-only
+            case "${WORKSHOP_DRIVER}" in ""|[!0-9]*|*[!0-9a-z.+-]*) echo "refused invalid workshop version" >&2; exit 1 ;; esac && uv run --no-config --isolated --no-project --default-index https://pypi.org/simple --with "livery-workshop==${WORKSHOP_DRIVER}" --with livery-extensions-conan -- python -I -m livery.workshop._publish_entry --receipts-only
           else
-            _t1="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/livery-t1-$$" && uv venv --no-config "$_t1" && uv pip install --no-config --default-index https://pypi.org/simple --require-hashes --no-deps --python "$_t1" -r .workshop-pins/livery-workshop.txt && uv run --no-config --no-project --python "$_t1" -- python -I -m livery.workshop._publish_entry --receipts-only
+            _t1="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/livery-t1-$$" && uv venv --no-config "$_t1" && uv pip install --no-config --default-index https://pypi.org/simple --require-hashes --no-deps --python "$_t1" -r .workshop-pins/livery-workshop+livery-extensions-conan.txt && uv run --no-config --no-project --python "$_t1" -- python -I -m livery.workshop._publish_entry --receipts-only
           fi
