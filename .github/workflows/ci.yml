@@ -87,7 +87,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-5230a6fd5430b0d4
+          key: uv-${{ runner.os }}-${{ runner.arch }}-4a7346c0e7e19474
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
@@ -185,7 +185,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-5230a6fd5430b0d4
+          key: uv-${{ runner.os }}-${{ runner.arch }}-4a7346c0e7e19474
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -309,7 +309,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-5230a6fd5430b0d4
+          key: uv-${{ runner.os }}-${{ runner.arch }}-4a7346c0e7e19474
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -443,7 +443,7 @@ jobs:
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-5230a6fd5430b0d4
+          key: uv-${{ runner.os }}-${{ runner.arch }}-4a7346c0e7e19474
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
