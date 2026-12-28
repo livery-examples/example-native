@@ -38,8 +38,12 @@ mode = "speculative"
 [[registries.python]]
 store = "releases"
 
+[tests]
+selection = "on"
+
 [ci]
 runners = ["linux", "macos", "windows"]
+affected-legs = true
 required-context = "gate"
 main-check = "if-unproved"
 
