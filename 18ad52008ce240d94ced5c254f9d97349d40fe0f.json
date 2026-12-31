@@ -1,0 +1,1 @@
+{"branch": "chore-upgrade-workshop-0-22-15", "degraded": ["macos"], "kind": "direct", "legs": ["test-linux-3.14", "test-windows-3.14"], "run": "52161244047", "schema": 1, "sha": "389e23b13add621102e649f868b17941042641c0", "tree": "18ad52008ce240d94ced5c254f9d97349d40fe0f", "when": "2026-12-27T20:15:46.123852+00:00"}
