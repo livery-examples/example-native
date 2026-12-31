@@ -17,7 +17,7 @@
   ".vscode/settings.json": "712794780a3fe8394f62edc4ca58233423079b734302dfafede448e18eb184c3",
   "conanws.yml": "e0fa03c1c91250c8dcdfeec9513fe859f7636fddc6e9fca3aa9e13085d1d41a6",
   "overrides/main.html": "576f62a9be7041b3d22b47fae3c5637bd75084401efe53c9202ae53e43097c7a",
-  "pyproject.toml": "b9e77a0257f8bdd5cd9c0268b1468c36ff92f9fc125d64854e8618f1d0a4b3ed",
+  "pyproject.toml": "8853be5d2da0e13d7208e5eae8b2c961037ee512ba007372d711c16440d6e999",
   "pytest.toml": "0427c0469ce00ea442c9c155b73a1596b6c739d8709590edb3643fbd963b9bea",
   "ruff.toml": "8459fd0b47c056a5ad22bdedbdef37de2406f16084a7e5e08aa0f0449dde1868",
   "tasks.py": "7e8d6b67ae153fbb7f4cd6d10f3a8dc41fd50573fcd9e7a64ee3cf6d8129df1d"

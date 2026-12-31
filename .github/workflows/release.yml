@@ -24,6 +24,70 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Skip auxiliary native wheel legs when the release manifest contains
+  # none of their members.
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      run_wheels: ${{ steps.plan.outputs.run_wheels }}
+      run_scikit_build_wheels: ${{ steps.plan.outputs.run_scikit_build_wheels }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+      - name: "Plan release jobs"
+        id: plan
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, re, subprocess
+          JOB_MEMBERS = {"run_scikit_build_wheels": ["packages/pymath-skbuild", "pymath-skbuild"], "run_wheels": ["mathlib", "packages/mathlib", "packages/pymath-nb", "pymath-nb"]}
+          def _read_manifest():
+              msg = subprocess.run(
+                  ['git', 'log', '-1', '--format=%B', 'HEAD'],
+                  check=False, capture_output=True, text=True,
+              ).stdout
+              match = re.search(r'^Release-Manifest: (\{.*\})\r?$', msg, re.M)
+              if match:
+                  try:
+                      return json.loads(match.group(1))
+                  except ValueError:
+                      pass
+              out = subprocess.run(
+                  [
+                      'git', 'diff-tree', '-m', '--first-parent', '--no-commit-id',
+                      '--name-only', '-r', '--root', '--diff-filter=AM', 'HEAD',
+                      '--', '.release-manifests',
+                  ],
+                  check=False, capture_output=True, text=True,
+              ).stdout
+              paths = [p.strip() for p in out.splitlines() if p.strip().endswith('.json')]
+              readable = []
+              for rel in sorted(paths):
+                  file_path = pathlib.Path(rel)
+                  if not file_path.is_file():
+                      continue
+                  try:
+                      parsed = json.loads(file_path.read_text(encoding='utf-8'))
+                  except (OSError, ValueError):
+                      continue
+                  if isinstance(parsed, dict) and isinstance(parsed.get('members'), list):
+                      readable.append(parsed)
+              return readable[0] if len(readable) == 1 else None
+          data = _read_manifest()
+          released = set()
+          if isinstance(data, dict):
+              for item in data.get('members', []):
+                  if isinstance(item, dict) and item.get('dir'):
+                      released.add(str(item['dir']).strip('/'))
+          for out_key, dirs in sorted(JOB_MEMBERS.items()):
+              active = bool(released & {str(d).strip('/') for d in dirs if str(d).strip('/')})
+              print(f"{out_key}={'true' if active else 'false'}")
+          PY
   # Build the release's distributions in an unprivileged job with no
   # publishing credentials, record their SHA-256 digests, and spool the
   # build trace inside dists.
@@ -99,14 +163,14 @@ jobs:
           fi
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.13.12"
+          version: "0.13.10"
           enable-cache: false
       - name: "Cache uv"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-e24c5045cc0dda51
+          key: uv-${{ runner.os }}-${{ runner.arch }}-29a8780c35816b60
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -119,12 +183,12 @@ jobs:
             ${{ runner.temp }}/footman/toolroom/dotnet
             ${{ runner.temp }}/footman/toolroom/graphs
             ${{ runner.temp }}/footman/toolroom/indexes
-          key: tools-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
-          restore-keys: tools-v3-${{ runner.os }}-${{ runner.arch }}-
+          key: toolroom-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
+          restore-keys: toolroom-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
         env:
-          WORKSHOP_UV_VERSION: 0.13.12
+          WORKSHOP_UV_VERSION: 0.13.10
           UV_PYTHON: 3.14
         run: "bash setup.sh github"
       - name: "Pin release driver"
@@ -152,6 +216,8 @@ jobs:
   # publish job through artifacts, so one release ships the complete set.
   wheels:
     runs-on: ${{ matrix.runs_on }}
+    needs: plan
+    if: needs.plan.outputs.run_wheels == 'true'
     permissions:
       contents: read
     strategy:
@@ -232,14 +298,14 @@ jobs:
           fi
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.13.12"
+          version: "0.13.10"
           enable-cache: false
       - name: "Cache uv"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-e24c5045cc0dda51
+          key: uv-${{ runner.os }}-${{ runner.arch }}-29a8780c35816b60
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -252,8 +318,8 @@ jobs:
             ${{ runner.temp }}/footman/toolroom/dotnet
             ${{ runner.temp }}/footman/toolroom/graphs
             ${{ runner.temp }}/footman/toolroom/indexes
-          key: tools-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
-          restore-keys: tools-v3-${{ runner.os }}-${{ runner.arch }}-
+          key: toolroom-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
+          restore-keys: toolroom-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache conan"
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
@@ -264,7 +330,7 @@ jobs:
       - name: "Enter the workspace"
         shell: bash
         env:
-          WORKSHOP_UV_VERSION: 0.13.12
+          WORKSHOP_UV_VERSION: 0.13.10
           UV_PYTHON: 3.14
         run: "bash setup.sh github"
       - name: "Pin release driver"
@@ -290,6 +356,8 @@ jobs:
   # Conan.
   scikit-build-wheels:
     runs-on: ${{ matrix.runs_on }}
+    needs: plan
+    if: needs.plan.outputs.run_scikit_build_wheels == 'true'
     permissions:
       contents: read
     strategy:
@@ -370,14 +438,14 @@ jobs:
           fi
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.13.12"
+          version: "0.13.10"
           enable-cache: false
       - name: "Cache uv"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-e24c5045cc0dda51
+          key: uv-${{ runner.os }}-${{ runner.arch }}-29a8780c35816b60
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -390,12 +458,12 @@ jobs:
             ${{ runner.temp }}/footman/toolroom/dotnet
             ${{ runner.temp }}/footman/toolroom/graphs
             ${{ runner.temp }}/footman/toolroom/indexes
-          key: tools-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
-          restore-keys: tools-v3-${{ runner.os }}-${{ runner.arch }}-
+          key: toolroom-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
+          restore-keys: toolroom-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
         env:
-          WORKSHOP_UV_VERSION: 0.13.12
+          WORKSHOP_UV_VERSION: 0.13.10
           UV_PYTHON: 3.14
         run: "bash setup.sh github"
       - name: "Pin release driver"
@@ -422,6 +490,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: [build, wheels, scikit-build-wheels]
+    if: always() && needs.build.result == 'success' && (needs.wheels.result == 'success' || needs.wheels.result == 'skipped') && (needs.scikit-build-wheels.result == 'success' || needs.scikit-build-wheels.result == 'skipped')
     permissions:
       contents: write
     environment: publish
@@ -518,14 +587,14 @@ jobs:
           merge-multiple: true
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.13.12"
+          version: "0.13.10"
           enable-cache: false
       - name: "Cache uv"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-e24c5045cc0dda51
+          key: uv-${{ runner.os }}-${{ runner.arch }}-29a8780c35816b60
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Publish the wave"
         id: publish
@@ -545,7 +614,7 @@ jobs:
   receipts:
     runs-on: ubuntu-latest
     needs: [build, publish]
-    if: needs.publish.outputs.pending_receipts == 'true'
+    if: always() && needs.build.result == 'success' && needs.publish.result == 'success' && needs.publish.outputs.pending_receipts == 'true'
     permissions:
       contents: write
     environment: automation
@@ -628,14 +697,14 @@ jobs:
           merge-multiple: true
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.13.12"
+          version: "0.13.10"
           enable-cache: false
       - name: "Cache uv"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.WORKSHOP_RUNNER_CACHE_DIR == ''
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-e24c5045cc0dda51
+          key: uv-${{ runner.os }}-${{ runner.arch }}-29a8780c35816b60
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Push deferred receipt tags"
         shell: bash
